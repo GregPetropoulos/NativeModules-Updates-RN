@@ -1,11 +1,17 @@
 package com.turbomoduleexample
 
+
 import android.app.Application
 import com.facebook.react.PackageList
 import com.facebook.react.ReactApplication
 import com.facebook.react.ReactHost
 import com.facebook.react.ReactNativeApplicationEntryPoint.loadReactNative
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
+
+// Registering the package
+import com.nativelocalstorage.NativeLocalStoragePackage
+
+// package com.inappmodule
 
 class MainApplication : Application(), ReactApplication {
 
@@ -16,6 +22,8 @@ class MainApplication : Application(), ReactApplication {
         PackageList(this).packages.apply {
           // Packages that cannot be autolinked yet can be added manually here, for example:
           // add(MyReactNativePackage())
+          // you add it to be returned by the getPackages method
+          add(NativeLocalStoragePackage())
         },
     )
   }
